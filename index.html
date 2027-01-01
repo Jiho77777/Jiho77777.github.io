@@ -16,21 +16,37 @@
 <div id="board" aria-label="16x16 텍스처 공개판"></div>
 <div class="muted"><span id="count">0</span> / 256 픽셀 공개</div>
 <div class="row" style="justify-content:center;margin:13px 0"><button id="reveal" class="primary" disabled>픽셀 공개</button><button id="show" disabled>정답 보기</button><button id="full">전체 화면</button></div>
-<div class="answer"><input id="guess" placeholder="영어 텍스처 이름 (예: diamond_ore)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="submit" class="primary" disabled>정답 확인</button></div>
+<div class="answer"><input id="guess" placeholder="한국어 또는 영어 정식 이름 (예: 철 조각 / Iron Nugget)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="submit" class="primary" disabled>정답 확인</button></div>
 <div id="message" class="msg">26.4 바닐라 텍스처 목록을 준비하고 있어.</div>
 </section>
 <section class="panel">
 <div id="result" hidden><img id="answerimg" alt="정답 텍스처"><div><b id="answername"></b><div id="answertype" class="muted"></div></div></div>
 <div id="status" class="small">원본 텍스처 목록을 불러오는 중…</div>
-<p class="small">블록 1,322개 + 아이템 836개. 문제 이미지는 Minecraft Java 26.4 원본 PNG를 그대로 불러와. 정답은 파일 이름 또는 폴더/파일 이름으로 입력하면 돼.</p>
+<p class="small">Minecraft Java 26.4 공식 한국어·영어 언어 파일을 사용해. 예: 철 조각 / Iron Nugget. 한국어, 영어, 텍스처 ID 모두 정답으로 인정해.</p>
 </section>
 </main>
 <script>
 const MANIFEST_URL='./textures.json';
-const IMAGE_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/';
+const IMAGE_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/';\nconst LANG_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/lang/';\nlet koLang={},enLang={};
 const $=id=>document.getElementById(id);
 let entries=[],current=null,shown=new Set(),score=0,streak=0,done=false,cells=[];
 function imageUrl(path){return IMAGE_ROOT+path.split('/').map(encodeURIComponent).join('/');}
+function localized(e){
+ const type=e.type==='block'?'block':'item', stem=e.name;
+ const key=type+'.minecraft.'+stem;
+ let ko=koLang[key],en=enLang[key];
+ if(!ko||!en){
+  const suffixes=['_door_bottom','_door_top','_trapdoor','_hanging_sign','_sign','_planks','_log_top','_log','_leaves','_sapling','_ore','_block','_side','_top','_front','_bottom','_on','_lit','_off','_stage0','_stage1','_stage2','_stage3'];
+  for(const suffix of suffixes){
+   if(stem.endsWith(suffix)){
+    const base=stem.slice(0,-suffix.length),k=type+'.minecraft.'+base;
+    if(koLang[k]&&enLang[k]){ko=koLang[k]+' ('+suffix.replaceAll('_',' ')+')';en=enLang[k]+' ('+suffix.replaceAll('_',' ')+')';break;}
+   }
+  }
+ }
+ const pretty=stem.split('_').map(w=>w? w[0].toUpperCase()+w.slice(1):w).join(' ');
+ return {ko:ko||pretty,en:en||pretty};
+}
 function makeBoard(){
  $('board').innerHTML='';cells=[];
  for(let y=0;y<16;y++)for(let x=0;x<16;x++){const el=document.createElement('div');el.className='px';$('board').append(el);cells.push({el,x,y});}
@@ -83,7 +99,7 @@ function showAnswer(){
  if(!current)return;
  done=true;cells.forEach(p=>paintCell(p));shown=new Set(cells.map((_,i)=>i));$('count').textContent='256';
  $('result').hidden=false;$('answerimg').src=current.url;
- $('answername').textContent=current.id;$('answertype').textContent=current.type==='block'?'블록 텍스처':'아이템 텍스처';
+ $('answername').textContent=current.ko+' / '+current.en;$('answertype').textContent=(current.type==='block'?'블록':'아이템')+' · '+current.id;
 }
 async function init(){
  makeBoard();
