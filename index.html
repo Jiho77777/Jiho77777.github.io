@@ -65,8 +65,8 @@ function start(){
  $('guess').value='';$('message').textContent='텍스처가 조금씩 공개돼. 이름을 맞혀 봐!';$('message').className='msg';
  $('result').hidden=true;$('count').textContent='0';makeBoard();
  const im=new Image();
- im.onload=()=>$('status').textContent='원본 이미지 로드 완료 · '+current.id;
- im.onerror=()=>$('status').textContent='이미지 로드 실패 · '+current.path+' (잠시 후 새 문제를 눌러 봐)';
+ im.onload=()=>$('status').textContent='원본 이미지 로드 완료';
+ im.onerror=()=>$('status').textContent='원본 이미지 로드 실패 (잠시 후 새 문제를 눌러 봐)';
  im.src=current.url;
 }
 function paintCell(c){
