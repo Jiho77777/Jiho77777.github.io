@@ -1,26 +1,110 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Minecraft 26.4 Texture Guess</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101827"><title>Minecraft 26.4 Vanilla Texture Guess</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#111827;color:#f8fafc}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101827,#1b2b40);min-height:100vh}main{max-width:900px;margin:auto;padding:18px 14px 34px}h1{font-size:clamp(23px,5vw,34px);margin:4px 0}.muted{color:#a9b8cc;font-size:14px}.panel{background:#1f2937;border:1px solid #40516b;border-radius:17px;padding:15px;margin:12px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}select,input,button{font:inherit;color:#fff;background:#29384e;border:1px solid #52647c;border-radius:10px;padding:11px 13px}button{font-weight:700;cursor:pointer}button.primary{background:#267a3a;border-color:#4ca85d}button:disabled{opacity:.5}#board{width:min(76vw,420px);aspect-ratio:1;margin:16px auto;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);background:#0b1220;border:3px solid #64748b;border-radius:8px;overflow:hidden;image-rendering:pixelated}.px{background:#182338;border:1px solid #29364b;min-width:0;min-height:0}.px.on{border:0;background-repeat:no-repeat}.center{text-align:center}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#29384e;border-radius:10px;padding:9px 12px;font-weight:700}.answer{display:flex;gap:8px;max-width:560px;margin:12px auto}.answer input{flex:1;min-width:0}.msg{min-height:28px;font-weight:700}.good{color:#7ee787}.bad{color:#ffb4a9}#result{display:flex;align-items:center;gap:12px}#result img{width:64px;height:64px;image-rendering:pixelated;background:#111827}.small{font-size:12px;color:#a9b8cc;line-height:1.5}@media(max-width:520px){main{padding:12px 9px}.panel{padding:12px}.answer{flex-direction:column}.answer button{width:100%}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263b55 0,#101827 65%)}main{max-width:960px;margin:auto;padding:18px 14px 36px}h1{font-size:clamp(23px,5vw,35px);margin:0}.muted{color:#a9b8cc;font-size:14px}.panel{background:#1b293b;border:1px solid #3a506b;border-radius:17px;padding:15px;margin:13px 0;box-shadow:0 8px 24px #0002}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}select,input,button{font:inherit;color:#fff;background:#293b52;border:1px solid #526982;border-radius:10px;padding:11px 13px}button{font-weight:750;cursor:pointer}button.primary{background:#287b43;border-color:#4aab68}button:disabled{opacity:.45;cursor:wait}#board{width:min(78vw,440px);aspect-ratio:1;margin:17px auto;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);background:#0b1220;border:3px solid #6b829b;border-radius:9px;overflow:hidden;image-rendering:pixelated;touch-action:manipulation}.px{background:#172438;border:1px solid #2a3b50;min-width:0;min-height:0}.px.on{border:0;background-repeat:no-repeat;image-rendering:pixelated}.center{text-align:center}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#293b52;border:1px solid #405872;border-radius:10px;padding:9px 12px;font-weight:750}.answer{display:flex;gap:8px;max-width:570px;margin:13px auto}.answer input{flex:1;min-width:0}.msg{min-height:28px;font-weight:750}.good{color:#8be6a0}.bad{color:#ffb4a9}#result{display:flex;align-items:center;gap:13px;justify-content:center}#result img{width:76px;height:76px;object-fit:contain;image-rendering:pixelated;background:#101827;border:1px solid #43566d;border-radius:8px}.small{font-size:12px;color:#a9b8cc;line-height:1.55}.pill{background:#31465e;border-radius:999px;padding:5px 10px;font-size:12px;color:#d8e6f5}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}@media(max-width:520px){main{padding:12px 9px}.panel{padding:12px}.answer{flex-direction:column}.answer button{width:100%}#board{width:min(88vw,440px)}}
 </style></head><body><main>
-<div class="row" style="justify-content:space-between"><div><h1>⛏ Minecraft 텍스처 맞히기</h1><div class="muted">Java Edition 26.4 · 바닐라 원본 텍스처</div></div><div class="stats"><div class="stat">점수 <span id="score">0</span></div><div class="stat">연속 <span id="streak">0</span></div></div></div>
-<section class="panel row"><label>문제 <select id="kind"><option value="all">블록 + 아이템</option><option value="block">블록</option><option value="item">아이템</option></select></label><label>공개량 <select id="step"><option value="2">2픽셀</option><option value="4">4픽셀</option><option value="8">8픽셀</option></select></label><button id="new" class="primary">새 문제</button></section>
-<section class="panel center"><div id="board"></div><div class="muted"><span id="count">0</span> / 256 픽셀 공개</div><div class="row" style="justify-content:center;margin:12px 0"><button id="reveal" class="primary">픽셀 공개</button><button id="show">정답 보기</button><button id="full">전체 화면</button></div><div class="answer"><input id="guess" placeholder="영어 이름 입력 (예: diamond_ore)" autocomplete="off"><button id="submit" class="primary">정답 확인</button></div><div id="message" class="msg"></div></section>
-<section class="panel"><div id="result" hidden><img id="answerimg" alt=""><div><b id="answername"></b><div id="answertype" class="muted"></div></div></div><div id="status" class="small">26.4 원본 텍스처 연결을 확인하는 중…</div><p class="small">텍스처 원본: Minecraft Java 26.4 assets. 이미지가 표시되지 않으면 해당 버전의 텍스처 CDN이 아직 배포되지 않았거나 네트워크에서 차단된 것일 수 있습니다.</p></section>
-</main><script>
-const ROOT='https://assets.mcasset.cloud/26.4/assets/minecraft/textures/';
-const entries=[
-['stone','block','block/stone.png','돌'],['dirt','block','block/dirt.png','흙'],['coarse_dirt','block','block/coarse_dirt.png','거친 흙'],['grass_block_side','block','block/grass_block_side.png','잔디 블록'],['grass_block_top','block','block/grass_block_top.png','잔디 블록 윗면'],['cobblestone','block','block/cobblestone.png','조약돌'],['bedrock','block','block/bedrock.png','기반암'],['sand','block','block/sand.png','모래'],['red_sand','block','block/red_sand.png','붉은 모래'],['gravel','block','block/gravel.png','자갈'],['oak_planks','block','block/oak_planks.png','참나무 판자'],['spruce_planks','block','block/spruce_planks.png','가문비나무 판자'],['oak_log','block','block/oak_log.png','참나무 원목'],['oak_leaves','block','block/oak_leaves.png','참나무 잎'],['glass','block','block/glass.png','유리'],['bricks','block','block/bricks.png','벽돌'],['obsidian','block','block/obsidian.png','흑요석'],['netherrack','block','block/netherrack.png','네더랙'],['glowstone','block','block/glowstone.png','발광석'],['ice','block','block/ice.png','얼음'],['packed_ice','block','block/packed_ice.png','꽁꽁 언 얼음'],['snow','block','block/snow.png','눈 블록'],['diamond_ore','block','block/diamond_ore.png','다이아몬드 광석'],['deepslate_diamond_ore','block','block/deepslate_diamond_ore.png','심층암 다이아몬드 광석'],['coal_ore','block','block/coal_ore.png','석탄 광석'],['iron_ore','block','block/iron_ore.png','철 광석'],['gold_ore','block','block/gold_ore.png','금 광석'],['emerald_ore','block','block/emerald_ore.png','에메랄드 광석'],['lapis_ore','block','block/lapis_ore.png','청금석 광석'],['redstone_ore','block','block/redstone_ore.png','레드스톤 광석'],['gold_block','block','block/gold_block.png','금 블록'],['iron_block','block','block/iron_block.png','철 블록'],['diamond_block','block','block/diamond_block.png','다이아몬드 블록'],['emerald_block','block','block/emerald_block.png','에메랄드 블록'],['crafting_table_front','block','block/crafting_table_front.png','제작대'],['furnace_front','block','block/furnace_front.png','화로'],['tnt_side','block','block/tnt_side.png','TNT'],['bookshelf','block','block/bookshelf.png','책장'],['moss_block','block','block/moss_block.png','이끼 블록'],['amethyst_block','block','block/amethyst_block.png','자수정 블록'],
-['diamond','item','item/diamond.png','다이아몬드'],['emerald','item','item/emerald.png','에메랄드'],['coal','item','item/coal.png','석탄'],['charcoal','item','item/charcoal.png','목탄'],['iron_ingot','item','item/iron_ingot.png','철 주괴'],['gold_ingot','item','item/gold_ingot.png','금 주괴'],['copper_ingot','item','item/copper_ingot.png','구리 주괴'],['stick','item','item/stick.png','막대기'],['apple','item','item/apple.png','사과'],['golden_apple','item','item/golden_apple.png','황금 사과'],['bread','item','item/bread.png','빵'],['bow','item','item/bow.png','활'],['arrow','item','item/arrow.png','화살'],['ender_pearl','item','item/ender_pearl.png','엔더 진주'],['slime_ball','item','item/slime_ball.png','슬라임볼'],['blaze_rod','item','item/blaze_rod.png','블레이즈 막대'],['nether_star','item','item/nether_star.png','네더의 별'],['redstone','item','item/redstone.png','레드스톤'],['lapis_lazuli','item','item/lapis_lazuli.png','청금석'],['flint','item','item/flint.png','부싯돌'],['bone','item','item/bone.png','뼈'],['feather','item','item/feather.png','깃털'],['leather','item','item/leather.png','가죽'],['string','item','item/string.png','실'],['bucket','item','item/bucket.png','양동이'],['iron_pickaxe','item','item/iron_pickaxe.png','철 곡괭이'],['diamond_sword','item','item/diamond_sword.png','다이아몬드 검'],['torch','item','item/torch.png','횃불'],['minecart','item','item/minecart.png','광산 수레'],['clock_00','item','item/clock_00.png','시계']
-].map(([id,type,path,ko])=>({id,type,ko,url:ROOT+path}));
-const $=id=>document.getElementById(id);let current=null,shown=new Set(),score=0,streak=0,done=false,cells=[];
-function makeBoard(){ $('board').innerHTML='';cells=[];for(let y=0;y<16;y++)for(let x=0;x<16;x++){let el=document.createElement('div');el.className='px';$('board').append(el);cells.push({el,x,y});}}
-function pick(){let k=$('kind').value,pool=entries.filter(e=>k==='all'||e.type===k);return pool[Math.floor(Math.random()*pool.length)];}
-function start(){current=pick();shown.clear();done=false;$('guess').value='';$('message').textContent='';$('message').className='msg';$('result').hidden=true;$('count').textContent='0';makeBoard();let im=new Image();im.onload=()=>$('status').textContent='원본 이미지 연결 성공: '+current.id;im.onerror=()=>$('status').textContent='이미지를 불러오지 못함: 26.4 텍스처 CDN 또는 버전 경로를 확인해야 합니다.';im.src=current.url;}
-function paintCell(c){c.el.classList.add('on');c.el.style.backgroundImage='url("'+current.url+'")';c.el.style.backgroundSize='1600% 1600%';c.el.style.backgroundPosition=(c.x/15*100)+'% '+(c.y/15*100)+'%';}
-function reveal(n){if(done)return;let left=cells.filter(c=>!shown.has(c.y*16+c.x));for(let i=0;i<n&&left.length;i++){let j=Math.floor(Math.random()*left.length),c=left.splice(j,1)[0];shown.add(c.y*16+c.x);paintCell(c);} $('count').textContent=shown.size;}
-function norm(s){return s.toLowerCase().trim().replace(/^minecraft:/,'').replace(/[\s-]+/g,'_');}
-function answer(){if(done||!current)return;let v=norm($('guess').value);if(v===current.id||v===norm(current.ko)){let pts=Math.max(1,Math.ceil((256-shown.size)/16));score+=pts;streak++;$('score').textContent=score;$('streak').textContent=streak;$('message').textContent='정답! +'+pts+'점';$('message').className='msg good';showAnswer();}else{streak=0;$('streak').textContent=0;$('message').textContent='아직 아니야. 다시 생각해 봐!';$('message').className='msg bad';}}
-function showAnswer(){if(!current)return;done=true;cells.forEach(p=>paintCell(p));shown=new Set(cells.map((_,i)=>i));$('count').textContent='256';$('result').hidden=false;$('answerimg').src=current.url;$('answername').textContent=current.id+' ('+current.ko+')';$('answertype').textContent=current.type==='block'?'블록 텍스처':'아이템 텍스처';}
-$('new').onclick=start;$('kind').onchange=start;$('reveal').onclick=()=>reveal(+$('step').value);$('submit').onclick=answer;$('guess').onkeydown=e=>{if(e.key==='Enter')answer();};$('show').onclick=showAnswer;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();makeBoard();start();
+<header class="row" style="justify-content:space-between">
+<div><h1>Minecraft 텍스처 맞히기</h1><div class="muted">Java Edition 26.4 · 바닐라 원본 PNG 전체</div></div>
+<div class="stats"><div class="stat">점수 <span id="score">0</span></div><div class="stat">연속 <span id="streak">0</span></div></div>
+</header>
+<section class="panel row">
+<label>문제 <select id="kind"><option value="all">블록 + 아이템 전체</option><option value="block">블록만</option><option value="item">아이템만</option></select></label>
+<label>공개량 <select id="step"><option value="2">2픽셀씩</option><option value="4">4픽셀씩</option><option value="8">8픽셀씩</option></select></label>
+<button id="new" class="primary" disabled>새 문제</button><span class="pill" id="total">원본 목록 불러오는 중…</span>
+</section>
+<section class="panel center">
+<div id="board" aria-label="16x16 텍스처 공개판"></div>
+<div class="muted"><span id="count">0</span> / 256 픽셀 공개</div>
+<div class="row" style="justify-content:center;margin:13px 0"><button id="reveal" class="primary" disabled>픽셀 공개</button><button id="show" disabled>정답 보기</button><button id="full">전체 화면</button></div>
+<div class="answer"><input id="guess" placeholder="영어 텍스처 이름 (예: diamond_ore)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="submit" class="primary" disabled>정답 확인</button></div>
+<div id="message" class="msg">26.4 바닐라 텍스처 목록을 준비하고 있어.</div>
+</section>
+<section class="panel">
+<div id="result" hidden><img id="answerimg" alt="정답 텍스처"><div><b id="answername"></b><div id="answertype" class="muted"></div></div></div>
+<div id="status" class="small">원본 텍스처 목록을 불러오는 중…</div>
+<p class="small">블록 1,322개 + 아이템 836개. 문제 이미지는 Minecraft Java 26.4 원본 PNG를 그대로 불러와. 정답은 파일 이름 또는 폴더/파일 이름으로 입력하면 돼.</p>
+</section>
+</main>
+<script>
+const MANIFEST_URL='./textures.json';
+const IMAGE_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/';
+const $=id=>document.getElementById(id);
+let entries=[],current=null,shown=new Set(),score=0,streak=0,done=false,cells=[];
+function imageUrl(path){return IMAGE_ROOT+path.split('/').map(encodeURIComponent).join('/');}
+function makeBoard(){
+ $('board').innerHTML='';cells=[];
+ for(let y=0;y<16;y++)for(let x=0;x<16;x++){const el=document.createElement('div');el.className='px';$('board').append(el);cells.push({el,x,y});}
+}
+function pool(){
+ const kind=$('kind').value;
+ return entries.filter(e=>kind==='all'||e.type===kind);
+}
+function start(){
+ if(!entries.length)return;
+ const choices=pool();if(!choices.length)return;
+ current=choices[Math.floor(Math.random()*choices.length)];
+ current.url=imageUrl(current.path);shown.clear();done=false;
+ $('guess').value='';$('message').textContent='텍스처가 조금씩 공개돼. 이름을 맞혀 봐!';$('message').className='msg';
+ $('result').hidden=true;$('count').textContent='0';makeBoard();
+ const im=new Image();
+ im.onload=()=>$('status').textContent='원본 이미지 로드 완료 · '+current.id;
+ im.onerror=()=>$('status').textContent='이미지 로드 실패 · '+current.path+' (잠시 후 새 문제를 눌러 봐)';
+ im.src=current.url;
+}
+function paintCell(c){
+ c.el.classList.add('on');c.el.style.backgroundImage='url("'+current.url+'")';
+ c.el.style.backgroundSize='1600% 1600%';
+ c.el.style.backgroundPosition=(c.x/15*100)+'% '+(c.y/15*100)+'%';
+}
+function reveal(n){
+ if(done||!current)return;
+ const left=cells.filter(c=>!shown.has(c.y*16+c.x));
+ for(let i=0;i<n&&left.length;i++){
+  const j=Math.floor(Math.random()*left.length),c=left.splice(j,1)[0];
+  shown.add(c.y*16+c.x);paintCell(c);
+ }
+ $('count').textContent=shown.size;
+ if(shown.size===256)$('message').textContent='모든 픽셀이 공개됐어. 정답을 입력해 봐!';
+}
+function norm(s){return s.toLowerCase().trim().replace(/^minecraft:/,'').replace(/\.png$/,'').replace(/[\s-]+/g,'_');}
+function answer(){
+ if(done||!current)return;
+ const v=norm($('guess').value),shortName=norm(current.name),fullName=norm(current.id);
+ if(v===fullName||v===shortName){
+  const pts=Math.max(1,Math.ceil((256-shown.size)/16));
+  score+=pts;streak++;
+  $('score').textContent=score;$('streak').textContent=streak;
+  $('message').textContent='정답! +'+pts+'점';$('message').className='msg good';showAnswer();
+ }else{
+  streak=0;$('streak').textContent='0';$('message').textContent='아직 아니야. 다시 생각해 봐!';$('message').className='msg bad';
+ }
+}
+function showAnswer(){
+ if(!current)return;
+ done=true;cells.forEach(p=>paintCell(p));shown=new Set(cells.map((_,i)=>i));$('count').textContent='256';
+ $('result').hidden=false;$('answerimg').src=current.url;
+ $('answername').textContent=current.id;$('answertype').textContent=current.type==='block'?'블록 텍스처':'아이템 텍스처';
+}
+async function init(){
+ makeBoard();
+ try{
+  const response=await fetch(MANIFEST_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('textures.json HTTP '+response.status);
+  entries=await response.json();
+  const blocks=entries.filter(e=>e.type==='block').length,items=entries.filter(e=>e.type==='item').length;
+  $('total').textContent=entries.length.toLocaleString()+'개 원본 텍스처';
+  $('status').textContent='준비 완료 · 블록 '+blocks.toLocaleString()+'개 / 아이템 '+items.toLocaleString()+'개';
+  ['new','reveal','show','submit'].forEach(id=>$(id).disabled=false);
+  start();
+ }catch(err){
+  $('status').textContent='목록을 불러오지 못했어: '+err.message;
+  $('message').textContent='페이지를 새로고침해 줘.';
+ }
+}
+$('new').onclick=start;$('kind').onchange=start;
+$('reveal').onclick=()=>reveal(+$('step').value);
+$('submit').onclick=answer;$('guess').onkeydown=e=>{if(e.key==='Enter')answer();};
+$('show').onclick=showAnswer;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();
+init();
 </script></body></html>
