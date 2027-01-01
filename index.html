@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>Minecraft 26.4 Vanilla Texture Guess</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>Minecraft 26.4 Vanilla Texture Guess</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc;-webkit-text-size-adjust:100%}*{box-sizing:border-box;touch-action:manipulation}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263b55 0,#101827 65%)}main{max-width:960px;margin:auto;padding:18px 14px 36px}h1{font-size:clamp(23px,5vw,35px);margin:0}.muted{color:#a9b8cc;font-size:14px}.panel{background:#1b293b;border:1px solid #3a506b;border-radius:17px;padding:15px;margin:13px 0;box-shadow:0 8px 24px #0002}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}select,input,button{font:inherit;font-size:16px;line-height:1.25;color:#fff;background:#293b52;border:1px solid #526982;border-radius:10px;padding:11px 13px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-weight:750;cursor:pointer}button.primary{background:#287b43;border-color:#4aab68}button:disabled{opacity:.45;cursor:wait}#board{width:min(78vw,440px);aspect-ratio:1;margin:17px auto;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(16,1fr);background:#0b1220;border:3px solid #6b829b;border-radius:9px;overflow:hidden;image-rendering:pixelated;touch-action:manipulation}.px{background:#172438;border:1px solid #2a3b50;min-width:0;min-height:0}.px.on{border:0;background-repeat:no-repeat;image-rendering:pixelated}.center{text-align:center}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#293b52;border:1px solid #405872;border-radius:10px;padding:9px 12px;font-weight:750}.answer{display:flex;gap:8px;max-width:570px;margin:13px auto}.answer input{flex:1;min-width:0}.msg{min-height:28px;font-weight:750}.good{color:#8be6a0}.bad{color:#ffb4a9}#result{display:flex;align-items:center;gap:13px;justify-content:center}#result img{width:76px;height:76px;object-fit:contain;image-rendering:pixelated;background:#101827;border:1px solid #43566d;border-radius:8px}.small{font-size:12px;color:#a9b8cc;line-height:1.55}.pill{background:#31465e;border-radius:999px;padding:5px 10px;font-size:12px;color:#d8e6f5}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}@media(max-width:520px){main{padding:12px 9px}.panel{padding:12px}.answer{flex-direction:column}.answer button{width:100%}#board{width:min(88vw,440px)}}
 </style></head><body><main>
@@ -27,7 +27,9 @@
 </main>
 <script>
 const MANIFEST_URL='./textures.json';
-const IMAGE_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/';\nconst LANG_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/lang/';\nlet koLang={},enLang={};
+const IMAGE_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/';
+const LANG_ROOT='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/lang/';
+let koLang={},enLang={};
 const $=id=>document.getElementById(id);
 let entries=[],current=null,shown=new Set(),score=0,streak=0,done=false,cells=[];
 function imageUrl(path){return IMAGE_ROOT+path.split('/').map(encodeURIComponent).join('/');}
@@ -85,8 +87,9 @@ function reveal(n){
 function norm(s){return s.toLowerCase().trim().replace(/^minecraft:/,'').replace(/\.png$/,'').replace(/[\s-]+/g,'_');}
 function answer(){
  if(done||!current)return;
- const v=norm($('guess').value),shortName=norm(current.name),fullName=norm(current.id);
- if(v===fullName||v===shortName){
+ const v=norm($('guess').value),shortName=norm(current.name),fullName=norm(current.id),names=localized(current);
+ const accepted=[fullName,shortName,norm(names.ko),norm(names.en),norm(names.ko.replace(/\s*\([^)]*\)/g,'')),norm(names.en.replace(/\s*\([^)]*\)/g,''))];
+ if(accepted.includes(v)){
   const pts=Math.max(1,Math.ceil((256-shown.size)/16));
   score+=pts;streak++;
   $('score').textContent=score;$('streak').textContent=streak;
@@ -107,6 +110,9 @@ async function init(){
   const response=await fetch(MANIFEST_URL,{cache:'no-store'});
   if(!response.ok)throw new Error('textures.json HTTP '+response.status);
   entries=await response.json();
+  const langs=await Promise.allSettled([fetch(LANG_ROOT+'ko_kr.json').then(r=>{if(!r.ok)throw Error('ko_kr');return r.json();}),fetch(LANG_ROOT+'en_us.json').then(r=>{if(!r.ok)throw Error('en_us');return r.json();})]);
+  if(langs[0].status==='fulfilled')koLang=langs[0].value;
+  if(langs[1].status==='fulfilled')enLang=langs[1].value;
   const blocks=entries.filter(e=>e.type==='block').length,items=entries.filter(e=>e.type==='item').length;
   $('total').textContent=entries.length.toLocaleString()+'개 원본 텍스처';
   $('status').textContent='준비 완료 · 블록 '+blocks.toLocaleString()+'개 / 아이템 '+items.toLocaleString()+'개';
