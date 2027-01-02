@@ -110,7 +110,8 @@ function showAnswer(){
  if(!current)return;
  done=true;cells.forEach(p=>paintCell(p));shown=new Set(cells.map((_,i)=>i));$('count').textContent='256';
  $('result').hidden=false;$('answerimg').src=current.url;
- $('answername').textContent=current.ko+' / '+current.en;$('answertype').textContent=(current.type==='block'?'블록':'아이템')+' · '+current.id;
+ const names=localized(current);
+ $('answername').textContent='한국어: '+names.ko+' / English: '+names.en;$('answertype').textContent=(current.type==='block'?'블록':'아이템')+' · '+current.id;
 }
 async function init(){
  makeBoard();
