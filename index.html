@@ -50,14 +50,25 @@ function localized(e){
  const pretty=stem.split('_').map(w=>w? w[0].toUpperCase()+w.slice(1):w).join(' ');
  return {ko:ko||pretty,en:en||pretty};
 }
-function isPairedBlockTexture(e){
+function isPairedBlockTexture(e,blockNames){
  if(e.type!=='block')return false;
  const n=e.name;
- // These blocks are assembled from several separate face textures, not one complete block image.
- if(/^(?:repeating_|chain_)?command_block_(?:back|conditional|front|side)$/.test(n))return true;
- return /(?:^|_)(?:bed_(?:head|foot)|door_(?:bottom|top))/.test(n) ||
-  /^(?:large_fern|tall_grass|sunflower|lilac|peony|rose_bush|pitcher_plant|tall_seagrass|tall_flower)_(?:bottom|top)$/.test(n) ||
-  /^(?:.*_)?(?:door_bottom|door_top)$/.test(n);
+ // Sign textures are model sheets; use the inventory icon from item/ instead.
+ if(/^(?:.+_)?(?:hanging_)?sign$/.test(n))return true;
+ // Multi-part blocks and plants do not have one standalone block texture.
+ if(/(?:^|_)(?:bed_(?:head|foot)|door_(?:bottom|top))/.test(n) ||
+  /^(?:large_fern|tall_grass|sunflower|lilac|peony|rose_bush|pitcher_plant|tall_seagrass|tall_flower)_(?:bottom|top)$/.test(n))return true;
+ // Exclude face/state variants whenever the matching parent texture exists.
+ // e.g. poplar_log_top -> poplar_log, furnace_front_on -> furnace_front -> furnace.
+ const suffixes=['_conditional','_vertical','_horizontal','_stage0','_stage1','_stage2','_stage3','_front_on','_top_open','_top','_bottom','_side','_front','_back','_end','_north','_south','_east','_west','_up','_down','_on','_off','_lit','_unlit','_open','_closed'];
+ let base=n;
+ for(let i=0;i<4;i++){
+  const suffix=suffixes.find(x=>base.endsWith(x));
+  if(!suffix)break;
+  base=base.slice(0,-suffix.length);
+  if(blockNames.has(base))return true;
+ }
+ return false;
 }
 function makeBoard(){
  $('board').innerHTML='';cells=[];
@@ -65,7 +76,8 @@ function makeBoard(){
 }
 function pool(){
  const kind=$('kind').value;
- return entries.filter(e=>(kind==='all'||e.type===kind)&&!isPairedBlockTexture(e));
+ const blockNames=new Set(entries.filter(e=>e.type==='block').map(e=>e.name));
+ return entries.filter(e=>(kind==='all'||e.type===kind)&&!isPairedBlockTexture(e,blockNames));
 }
 function start(){
  if(!entries.length)return;
