@@ -53,6 +53,8 @@ function localized(e){
 function isPairedBlockTexture(e){
  if(e.type!=='block')return false;
  const n=e.name;
+ // These blocks are assembled from several separate face textures, not one complete block image.
+ if(/^(?:repeating_|chain_)?command_block_(?:back|conditional|front|side)$/.test(n))return true;
  return /(?:^|_)(?:bed_(?:head|foot)|door_(?:bottom|top))/.test(n) ||
   /^(?:large_fern|tall_grass|sunflower|lilac|peony|rose_bush|pitcher_plant|tall_seagrass|tall_flower)_(?:bottom|top)$/.test(n) ||
   /^(?:.*_)?(?:door_bottom|door_top)$/.test(n);
