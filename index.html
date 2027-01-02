@@ -41,7 +41,7 @@ function localized(e){
  const frameBase=stem.replace(/_\d{2}$/,'');
  if(frameBase!==stem)keys.push(type+'.minecraft.'+frameBase);
  // Block texture pieces often use a suffix while the language file names the complete block.
- const suffixes=['_door_bottom','_door_top','_bed_foot_east','_bed_foot_south','_bed_foot_west','_bed_foot_up','_bed_head_east','_bed_head_south','_bed_head_west','_bed_head_up','_bottom','_top','_side','_front','_on','_lit','_off','_stage0','_stage1','_stage2','_stage3'];
+ const suffixes=['_door_bottom','_door_top','_bed_foot_east','_bed_foot_south','_bed_foot_west','_bed_foot_up','_bed_head_east','_bed_head_south','_bed_head_west','_bed_head_up','_conditional','_back','_bottom','_top','_side','_front','_on','_lit','_off','_stage0','_stage1','_stage2','_stage3'];
  for(const suffix of suffixes)if(stem.endsWith(suffix))keys.push(type+'.minecraft.'+stem.slice(0,-suffix.length));
  for(const key of keys){
   if(!ko&&koLang[key])ko=koLang[key];
