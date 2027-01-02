@@ -37,6 +37,14 @@ function localized(e){
  const type=e.type==='block'?'block':'item', stem=e.name;
  const key=type+'.minecraft.'+stem;
  let ko=koLang[key],en=enLang[key];
+ // Animated item textures use frame suffixes such as _00, _01; resolve their base item name.
+ if(!ko||!en){
+  const base=stem.replace(/_\\d{2}$/,'');
+  if(base!==stem){
+   const k=type+'.minecraft.'+base;
+   if(koLang[k]&&enLang[k]){ko=koLang[k];en=enLang[k];}
+  }
+ }
  if(!ko||!en){
   const suffixes=['_door_bottom','_door_top','_trapdoor','_hanging_sign','_sign','_planks','_log_top','_log','_leaves','_sapling','_ore','_block','_side','_top','_front','_bottom','_on','_lit','_off','_stage0','_stage1','_stage2','_stage3'];
   for(const suffix of suffixes){
